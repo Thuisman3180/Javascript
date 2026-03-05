@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<button onclick="popup()" class="clickme-btn">Click Me</button>
+<div id="cover" class="cover">
+
+<div id="popup" class="popup">
+    <button id="close-btn" onclick="closePopup()" class="close-btn">&#xE8BB;</button>
+        <h2>Upgrade Your Workspace!</h2>
+</div>
+</div>
+
+<script>
+
+    function popup() {
+        document.getElementById('popup').style.display = 'block';
+        document.getElementById('cover').style.display = 'block';
+    }
+
+    function closePopup() {
+        document.getElementById("popup").style.display = 'none';
+        document.getElementById("cover").style.display = 'none';
+    }
+
+</script>
+
+</body>
+</html>

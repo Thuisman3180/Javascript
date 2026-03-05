@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Boodschappenlijst</title>
+    <style>
+
+    </style>
+</head>
+<body>
+<h1>Boodschappenlijst</h1>
+<form id="boodschapForm">
+   ik wil <input type="text" id="boodschap" placeholder="Voer een boodschap in..." required>
+    <button type="submit">Toevoegen</button>
+</form>
+
+<ul id="lijst"></ul>
+
+<script>
+    const form = document.getElementById("boodschapForm");
+    const input = document.getElementById("boodschap");
+    const lijst = document.getElementById("lijst");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const waarde = input.value.trim();
+        if (waarde === "") return;
+
+        const li = document.createElement("li");
+        li.textContent = waarde;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "X";
+        removeBtn.classList.add("remove-btn");
+        removeBtn.onclick = function() {
+            li.remove();
+        };
+
+        li.appendChild(removeBtn);
+
+        lijst.appendChild(li);
+
+        input.value = "";
+    });
+</script>
+</body>
+</html>

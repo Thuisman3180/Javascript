@@ -1,0 +1,77 @@
+html {
+    background-color: white;
+    width: 100%;
+    height: 100%;
+}
+
+.clickme-btn {
+    background-color: lightgray;
+    border-radius: 3px;
+
+}
+
+
+.cover{
+    display: none;
+    position: fixed;      /* stay fixed on screen */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8); /* semi-transparent black */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;        /* make sure it sits on top */
+    color: white;
+    font-size: 2rem;
+    /*pointer-events: none; !* clicks pass through *!*/
+
+
+}
+.popup {
+    display: none;
+    background-color: white;
+    width: 600px;
+    height: 400px;
+    color: black;
+    border-radius: 15px;
+    align-self: flex-end;
+    top: 400px;
+    justify-self: right;
+
+}
+
+.close-btn {
+    display: flex;
+    font-weight: bold;
+    font-family: "Segoe MDL2 Assets";
+    justify-self: right;
+    align-items: flex-start;
+    margin-right: 20px;
+    background-color: transparent;
+    margin-top: 40px;
+
+
+}
+
+.ad-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+.ad-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.ad-link:hover {
+    background-color: #218838;
+}

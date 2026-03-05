@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contactformulier</title>
+
+    <style>
+        .succes {
+            display: none;
+            color: green;
+            margin-top: 10px;
+        }
+        .error {
+            color: red;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<form id="contactForm">
+    Naam: <input id="name" type="text" name="name"><br>
+    E-mail: <input id="email" type="text" name="email"><br>
+    Bericht: <input id="message" type="text" name="message"><br>
+    <input type="submit" value="Submit">
+</form>
+
+<div id="errors" class="error"></div>
+<span id="succes" class="succes">Succes! We nemen contact met je op.</span>
+
+<script>
+    document.getElementById("contactForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Voorkom dat de pagina herlaadt
+
+        let name = document.getElementById('name').value.trim();
+        let email = document.getElementById('email').value.trim();
+        let message = document.getElementById('message').value.trim();
+        let errors = "";
+
+        // Validatie checks
+        if (name.length < 1) {
+            errors += "Naam is verplicht.<br>";
+        }
+        if (email.length < 1) {
+            errors += "E-mail is verplicht.<br>";
+        } else if (email.indexOf('@') === -1) {
+            errors += "E-mail moet een '@' bevatten.<br>";
+        }
+        if (message.length < 4) {
+            errors += "Bericht moet minstens 4 tekens bevatten.<br>";
+        }
+
+        // Output
+        document.getElementById("errors").innerHTML = errors;
+
+        if (errors === "") {
+            document.getElementById("succes").style.display = "block";
+        } else {
+            document.getElementById("succes").style.display = "none";
+        }
+    });
+</script>
+
+</body>
+</html>

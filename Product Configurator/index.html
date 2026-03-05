@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <title>Computer Configurator</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+<h1>Computer Configurator</h1>
+
+<div class="group">
+    <h3>Moederbord</h3>
+    <label><input type="radio" name="moederbord" value="0" checked> B550 Moederbord (+€0)</label><br>
+    <label><input type="radio" name="moederbord" value="50"> H510 Moederbord (+€50)</label><br>
+    <label><input type="radio" name="moederbord" value="100"> H550 Moederbord (+€100)</label>
+</div>
+
+<div class="group">
+    <h3>CPU</h3>
+    <label><input type="radio" name="cpu" value="0"> Intel 10400 (+€0)</label><br>
+    <label><input type="radio" name="cpu" value="50"> Intel 11400K (+€50)</label><br>
+    <label><input type="radio" name="cpu" value="100" checked> Intel 12400K (+€100)</label>
+</div>
+
+<div class="group">
+    <h3>GPU</h3>
+    <label><input type="radio" name="gpu" value="0" checked> GeForce 2080 Super (+€0)</label><br>
+    <label><input type="radio" name="gpu" value="50"> GeForce 3080 (+€50)</label><br>
+    <label><input type="radio" name="gpu" value="100"> GeForce 4080 (+€100)</label>
+</div>
+
+<div id="price-box">
+    <h2>Totaal: <span id="total-price"></span></h2>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

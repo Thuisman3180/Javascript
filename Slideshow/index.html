@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="Style.css">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+    <body>
+
+        <img src="download.jpg" alt="Image Slider" id="slider">
+
+        <div class="text-align:center">
+        <button onclick="previousImage()"  class="Previous-btn">Previous</button>
+        <button onclick="nextImage()" class="next-btn">Next</button>
+        </div>
+
+    <script>
+        const images = ["download.jpg", "download (1).jpg", "download (2).jpg"];
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+            currentIndex = (index + images.length) % images.length;
+            document.getElementById('slider').src = images[currentIndex];
+        }
+
+        function previousImage() {
+            showImage(currentIndex - 1);
+        }
+
+        function nextImage() {
+            showImage(currentIndex + 1);
+        }
+    </script>
+    </body>
+</html>
